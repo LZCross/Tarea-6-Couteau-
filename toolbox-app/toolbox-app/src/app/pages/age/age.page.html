@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>🎂 Predicción de Edad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content">
+
+  <ion-card class="search-card">
+    <ion-card-content>
+      <p class="search-hint">Ingresa un nombre para predecir la edad</p>
+      <ion-item lines="none" class="search-item">
+        <ion-input
+          [(ngModel)]="name"
+          placeholder="Ej: Juan, Ana, Carlos..."
+          (keyup.enter)="search()"
+          clearInput="true">
+        </ion-input>
+      </ion-item>
+      <ion-button expand="block" (click)="search()" [disabled]="!name.trim()">
+        <ion-icon slot="start" name="search-outline"></ion-icon>
+        Predecir edad
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="spinner-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Consultando API...</p>
+  </div>
+
+  <div class="error-container" *ngIf="error">
+    <ion-icon name="help-circle-outline"></ion-icon>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Result -->
+  <div class="result-card" *ngIf="result && !loading"
+    [style.border-color]="ageCategory.color">
+
+    <div class="age-emoji">{{ ageCategory.emoji }}</div>
+
+    <div class="person-name">{{ result.name | titlecase }}</div>
+
+    <div class="age-number" [style.color]="ageCategory.color">
+      {{ result.age ?? 'N/A' }}
+      <span class="years-label" *ngIf="result.age">años</span>
+    </div>
+
+    <div class="category-badge" [style.background]="ageCategory.color">
+      {{ ageCategory.label }}
+    </div>
+
+    <p class="category-description">{{ ageCategory.description }}</p>
+
+    <!-- Age Scale -->
+    <div class="age-scale">
+      <div class="scale-item" [class.active]="(result.age ?? 0) <= 17">
+        <span>👦</span>
+        <span>Niño</span>
+        <span class="range">0–17</span>
+      </div>
+      <div class="scale-item" [class.active]="(result.age ?? 0) >= 18 && (result.age ?? 0) <= 35">
+        <span>🧑</span>
+        <span>Joven</span>
+        <span class="range">18–35</span>
+      </div>
+      <div class="scale-item" [class.active]="(result.age ?? 0) >= 36 && (result.age ?? 0) <= 59">
+        <span>👨</span>
+        <span>Adulto</span>
+        <span class="range">36–59</span>
+      </div>
+      <div class="scale-item" [class.active]="(result.age ?? 0) >= 60">
+        <span>👴</span>
+        <span>Anciano</span>
+        <span class="range">60+</span>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

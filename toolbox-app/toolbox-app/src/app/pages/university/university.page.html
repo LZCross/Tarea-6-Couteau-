@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>🎓 Universidades</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content">
+
+  <ion-card class="search-card">
+    <ion-card-content>
+      <p class="search-hint">Ingresa un país en inglés para ver sus universidades</p>
+      <ion-item lines="none" class="search-item">
+        <ion-input
+          [(ngModel)]="country"
+          placeholder="Ej: Dominican Republic, United States..."
+          (keyup.enter)="search()"
+          clearInput="true">
+        </ion-input>
+      </ion-item>
+      <ion-button expand="block" (click)="search()" [disabled]="!country.trim()">
+        <ion-icon slot="start" name="search-outline"></ion-icon>
+        Buscar universidades
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Loading -->
+  <div class="spinner-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando universidades...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <ion-icon name="school-outline"></ion-icon>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Results count -->
+  <div class="results-header" *ngIf="universities.length > 0">
+    <span class="results-label">{{ universities.length }} universidades encontradas</span>
+    <ion-badge color="primary">{{ country }}</ion-badge>
+  </div>
+
+  <!-- Empty state -->
+  <div class="error-container" *ngIf="searched && universities.length === 0 && !loading && !error">
+    <ion-icon name="school-outline"></ion-icon>
+    <p>No se encontraron universidades para "{{ country }}"</p>
+  </div>
+
+  <!-- University List -->
+  <div class="uni-list" *ngIf="!loading">
+    <ion-card class="uni-card card-hover" *ngFor="let uni of universities; let i = index">
+      <ion-card-content>
+        <div class="uni-header">
+          <div class="uni-number">{{ i + 1 }}</div>
+          <div class="uni-name">{{ uni.name }}</div>
+        </div>
+
+        <div class="uni-details">
+          <div class="uni-detail-row" *ngIf="uni.domains?.length">
+            <ion-icon name="globe-outline"></ion-icon>
+            <span class="detail-label">Dominio:</span>
+            <span class="detail-value">{{ uni.domains[0] }}</span>
+          </div>
+
+          <div class="uni-detail-row" *ngIf="uni.web_pages?.length">
+            <ion-icon name="link-outline"></ion-icon>
+            <span class="detail-label">Web:</span>
+            <a class="detail-link" (click)="openUrl(uni.web_pages[0])">{{ uni.web_pages[0] }}</a>
+          </div>
+        </div>
+
+        <ion-button
+          fill="outline"
+          size="small"
+          expand="block"
+          class="visit-btn"
+          *ngIf="uni.web_pages?.length"
+          (click)="openUrl(uni.web_pages[0])">
+          <ion-icon slot="start" name="globe-outline"></ion-icon>
+          Visitar sitio web
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

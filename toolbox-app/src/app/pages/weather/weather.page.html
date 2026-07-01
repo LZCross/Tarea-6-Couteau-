@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>🌦️ Clima RD</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="weather-bg">
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadWeather($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading -->
+  <div class="spinner-container" *ngIf="loading">
+    <ion-spinner name="crescent" color="light"></ion-spinner>
+    <p style="color: white;">Cargando clima...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <ion-icon name="refresh-outline" style="color: white; font-size: 48px;"></ion-icon>
+    <p style="color: white;">{{ error }}</p>
+  </div>
+
+  <!-- Weather Card -->
+  <div class="weather-content" *ngIf="weather && !loading">
+
+    <!-- Location Header -->
+    <div class="location-section">
+      <div class="location-flag">🇩🇴</div>
+      <h1 class="location-name">Santo Domingo</h1>
+      <p class="location-sub">República Dominicana</p>
+      <p class="date-label">{{ dayOfWeek }}, {{ formattedDate }}</p>
+    </div>
+
+    <!-- Main Temp -->
+    <div class="main-temp-section">
+      <div class="weather-emoji">{{ weatherIcon }}</div>
+      <div class="temperature">{{ temperature }}<span class="temp-unit">°C</span></div>
+      <div class="weather-desc">{{ weatherDescription }}</div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-icon">💧</span>
+        <span class="stat-value">{{ humidity }}%</span>
+        <span class="stat-label">Humedad</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-icon">💨</span>
+        <span class="stat-value">{{ windSpeed }} km/h</span>
+        <span class="stat-label">Viento</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-icon">🌡️</span>
+        <span class="stat-value">{{ temperature }}°</span>
+        <span class="stat-label">Temp.</span>
+      </div>
+    </div>
+
+    <p class="api-credit">Datos: Open-Meteo API · Actualizado ahora</p>
+
+  </div>
+
+</ion-content>

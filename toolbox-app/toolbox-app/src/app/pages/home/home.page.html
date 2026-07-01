@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>🧰 Toolbox App</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content">
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="toolbox-image-wrapper">
+      <div class="toolbox-emoji">🧰</div>
+    </div>
+    <h1>Toolbox App</h1>
+    <p>Colección de herramientas usando APIs REST</p>
+  </div>
+
+  <!-- Tools Grid -->
+  <div class="tools-grid-wrapper">
+    <h2 class="section-title">Herramientas disponibles</h2>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6" *ngFor="let tool of tools">
+          <ion-card class="tool-card card-hover" (click)="goTo(tool.route)">
+            <ion-card-content>
+              <div class="tool-icon" [style.background]="tool.color + '22'">
+                <span class="tool-emoji">{{ tool.emoji }}</span>
+              </div>
+              <p class="tool-title">{{ tool.title }}</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Footer -->
+  <div class="home-footer">
+    <p>Desarrollado por <strong>Lizander Cross</strong></p>
+    <p class="course-tag">Programación Web · ITLA</p>
+  </div>
+
+</ion-content>

@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>⚡ Pokémon</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content">
+
+  <ion-card class="search-card">
+    <ion-card-content>
+      <p class="search-hint">Ingresa el nombre de un Pokémon</p>
+      <ion-item lines="none" class="search-item">
+        <ion-input
+          [(ngModel)]="pokemonName"
+          placeholder="Ej: pikachu, bulbasaur, eevee..."
+          (keyup.enter)="search()"
+          clearInput="true">
+        </ion-input>
+      </ion-item>
+      <ion-button expand="block" (click)="search()" [disabled]="!pokemonName.trim()">
+        <ion-icon slot="start" name="search-outline"></ion-icon>
+        Buscar Pokémon
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Loading -->
+  <div class="spinner-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando pokémon...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <span style="font-size: 48px;">😵</span>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Pokemon Result -->
+  <div class="pokemon-card" *ngIf="pokemon && !loading">
+
+    <!-- ID Badge -->
+    <div class="pokemon-id">#{{ pokemon.id }}</div>
+
+    <!-- Image -->
+    <div class="pokemon-image-wrapper">
+      <img [src]="pokemonImage" [alt]="pokemon.name" class="pokemon-image" />
+    </div>
+
+    <!-- Name -->
+    <h2 class="pokemon-name">{{ capitalize(pokemon.name) }}</h2>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-value">{{ pokemon.base_experience }}</span>
+        <span class="stat-label">Exp. Base</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value">{{ (pokemon.height / 10).toFixed(1) }}m</span>
+        <span class="stat-label">Altura</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value">{{ (pokemon.weight / 10).toFixed(1) }}kg</span>
+        <span class="stat-label">Peso</span>
+      </div>
+    </div>
+
+    <!-- Abilities -->
+    <div class="section">
+      <h3 class="section-title">
+        <ion-icon name="flash-outline"></ion-icon>
+        Habilidades
+      </h3>
+      <div class="abilities-list">
+        <span class="ability-badge" *ngFor="let ability of abilities">
+          {{ capitalize(ability) }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Sound Button -->
+    <ion-button
+      expand="block"
+      class="sound-btn"
+      [color]="playingSound ? 'danger' : 'primary'"
+      (click)="playSound()"
+      *ngIf="pokemon.cries?.latest">
+      <ion-icon slot="start" name="play-outline"></ion-icon>
+      {{ playingSound ? '🔊 Reproduciendo...' : '▶️ Reproducir sonido' }}
+    </ion-button>
+
+  </div>
+
+</ion-content>

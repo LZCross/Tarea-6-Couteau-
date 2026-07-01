@@ -1,0 +1,123 @@
+.search-card {
+  margin: 16px;
+  .search-hint { font-size: 13px; color: var(--ion-color-medium); margin-bottom: 12px; text-align: center; }
+  .search-item { background: #f4f5f8; border-radius: 12px; margin-bottom: 16px; }
+}
+
+.pokemon-card {
+  margin: 0 16px 40px;
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  gap: 16px;
+}
+
+.pokemon-id {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ion-color-medium);
+  background: #f4f5f8;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.pokemon-image-wrapper {
+  background: radial-gradient(circle, #f4f5f8 60%, #e8e9ec 100%);
+  border-radius: 50%;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .pokemon-image {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+}
+
+.pokemon-name {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ion-color-dark);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.stats-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+
+  .stat-box {
+    flex: 1;
+    background: #f4f5f8;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ion-color-primary);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--ion-color-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+  }
+}
+
+.section {
+  width: 100%;
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+
+    ion-icon { color: var(--ion-color-warning); }
+  }
+}
+
+.abilities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .ability-badge {
+    background: #EDE7F6;
+    color: #7C4DFF;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.sound-btn {
+  width: 100%;
+  margin-top: 4px;
+}

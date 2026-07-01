@@ -1,0 +1,108 @@
+.search-card {
+  margin: 16px;
+  .search-hint {
+    font-size: 13px;
+    color: var(--ion-color-medium);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .search-item {
+    background: #f4f5f8;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+}
+
+.result-card {
+  margin: 16px;
+  background: white;
+  border-radius: 20px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  border: 3px solid;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+
+  .age-emoji {
+    font-size: 80px;
+    line-height: 1;
+  }
+
+  .person-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    letter-spacing: -0.3px;
+  }
+
+  .age-number {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+
+    .years-label {
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ion-color-medium);
+      margin-left: 4px;
+    }
+  }
+
+  .category-badge {
+    color: white;
+    padding: 8px 28px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .category-description {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    text-align: center;
+    margin: 0;
+  }
+
+  .age-scale {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    width: 100%;
+
+    .scale-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 4px;
+      border-radius: 12px;
+      background: #f4f5f8;
+      opacity: 0.5;
+      font-size: 12px;
+      color: var(--ion-color-medium);
+      transition: all 0.3s;
+
+      span:first-child {
+        font-size: 22px;
+      }
+
+      .range {
+        font-size: 10px;
+        opacity: 0.7;
+      }
+
+      &.active {
+        opacity: 1;
+        background: var(--ion-color-light);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        font-weight: 600;
+        color: var(--ion-color-dark);
+      }
+    }
+  }
+}

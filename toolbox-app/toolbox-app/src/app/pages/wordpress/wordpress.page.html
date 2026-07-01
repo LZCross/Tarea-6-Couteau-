@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>📰 Noticias WordPress</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content">
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadPosts($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Site Header -->
+  <div class="site-header">
+    <div class="site-logo-wrapper">
+      <img
+        src="https://blog.jetbrains.com/wp-content/uploads/2021/03/blog_1280x720.png"
+        alt="JetBrains Blog"
+        class="site-logo"
+        onerror="this.style.display='none'" />
+    </div>
+    <div class="site-info">
+      <h2 class="site-name">JetBrains Blog</h2>
+      <p class="site-url">blog.jetbrains.com</p>
+      <span class="wp-badge">WordPress REST API</span>
+    </div>
+  </div>
+
+  <!-- Section Title -->
+  <div class="section-header" *ngIf="!loading">
+    <span class="section-label">📌 Últimas 3 noticias</span>
+  </div>
+
+  <!-- Loading -->
+  <div class="spinner-container" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando noticias...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-container" *ngIf="error && !loading">
+    <span style="font-size: 48px;">📰</span>
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="loadPosts()">Reintentar</ion-button>
+  </div>
+
+  <!-- Posts -->
+  <div class="posts-list" *ngIf="!loading && posts.length > 0">
+    <ion-card class="post-card card-hover" *ngFor="let post of posts; let i = index">
+
+      <!-- Featured Image -->
+      <div class="post-image" *ngIf="getFeaturedImage(post)">
+        <img [src]="getFeaturedImage(post)" [alt]="getTitle(post.title.rendered)" />
+      </div>
+
+      <ion-card-content>
+        <div class="post-number">Noticia {{ i + 1 }}</div>
+
+        <h3 class="post-title">{{ getTitle(post.title.rendered) }}</h3>
+
+        <div class="post-date">
+          <ion-icon name="calendar-outline"></ion-icon>
+          {{ formatDate(post.date) }}
+        </div>
+
+        <p class="post-excerpt">{{ getExcerpt(post.excerpt.rendered) }}</p>
+
+        <ion-button
+          expand="block"
+          fill="solid"
+          class="visit-btn"
+          (click)="openPost(post.link)">
+          <ion-icon slot="start" name="open-outline"></ion-icon>
+          Visitar noticia
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div style="height: 40px;"></div>
+
+</ion-content>

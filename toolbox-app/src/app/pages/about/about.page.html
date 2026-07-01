@@ -1,0 +1,106 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>👨‍💻 Acerca de</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Hero Background -->
+  <div class="hero-bg">
+    <div class="hero-waves"></div>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="profile-section">
+
+    <!-- Photo -->
+    <div class="photo-wrapper">
+      <img src="assets/images/profile.png" alt="Foto de perfil" class="profile-photo" />
+      <div class="online-badge"></div>
+    </div>
+
+    <!-- Info -->
+    <h1 class="profile-name">{{ contact.name }}</h1>
+    <p class="profile-title">{{ contact.title }}</p>
+
+    <!-- Skills -->
+    <div class="skills-row">
+      <span class="skill-chip" *ngFor="let skill of skills">{{ skill }}</span>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Academic Info -->
+    <div class="academic-card">
+      <div class="academic-icon">🎓</div>
+      <div>
+        <p class="academic-career">{{ contact.career }}</p>
+        <p class="academic-institute">{{ contact.institute }}</p>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Contact Buttons -->
+    <div class="contact-section">
+      <h3 class="contact-title">Contacto</h3>
+
+      <button class="contact-item" (click)="sendEmail(contact.email)">
+        <div class="contact-icon email">
+          <ion-icon name="mail-outline"></ion-icon>
+        </div>
+        <div class="contact-details">
+          <span class="contact-label">Correo electrónico</span>
+          <span class="contact-value">{{ contact.email }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </button>
+
+      <button class="contact-item" (click)="callPhone(contact.phone)">
+        <div class="contact-icon phone">
+          <ion-icon name="call-outline"></ion-icon>
+        </div>
+        <div class="contact-details">
+          <span class="contact-label">Teléfono</span>
+          <span class="contact-value">{{ contact.phone }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </button>
+
+      <button class="contact-item" (click)="openLink(contact.github)">
+        <div class="contact-icon github">
+          <ion-icon name="logo-github"></ion-icon>
+        </div>
+        <div class="contact-details">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">{{ contact.github }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </button>
+
+      <button class="contact-item" (click)="openLink(contact.linkedin)">
+        <div class="contact-icon linkedin">
+          <ion-icon name="logo-linkedin"></ion-icon>
+        </div>
+        <div class="contact-details">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">{{ contact.linkedin }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="about-footer">
+      <p>Toolbox App · Programación Web · {{ currentYear }}</p>
+    </div>
+
+  </div>
+
+</ion-content>
